@@ -1,36 +1,54 @@
 import express from "express";
 import {Request, Response} from "express";
+import morgan from "morgan";
+
 const app = express();
 const PORT = 4000;
-function getList(req : Request, res : Response){
+
+app.use(morgan("dev"));
+
+function home(req : Request, res : Response){
+    return res.json({
+        "message" : "welcome to my todo api"
+    });
+}
+app.get("/", home);
+
+function Createtodo(req : Request, res : Response){
     return res.send(
-        "My TODO List"
+        "Todo created succesfully"
     );
 }
-function getList1(req : Request, res : Response){
+app.post("/todo", Createtodo);
+
+function gettodobyId(req : Request, res : Response){
     return res.send(
-        "Hello there, i "
+        "Todo found with id "
     );
 }
+app.get("/todo/:todoId", gettodobyId);
 
-function getListAll(req : Request, res : Response){
+function getAlltodos(req : Request, res : Response){
     return res.send(
-        "I am learning backend"
+        "All todos are listed"
     );
 }
+app.get("/todo/all", getAlltodos);
 
-function getListId(req : Request, res : Response){
+function updatetodo(req : Request, res : Response){
     return res.send(
-        "Hello there, i "
+        "Todo updated successfully"
     );
 }
+app.patch("/todo/:todoId", updatetodo);
 
+function deletetodo(req : Request, res : Response){
+    return res.send(
+        "Todo deleted succesfully"
+    );
+}
+app.delete("/todo/:todoId", deletetodo);
 
-app.post("/james", getList1);
-app.post("/todo", getList);
-app.get("/todo/all", getListAll);
-app.get("/todo/:todoId", getListId);
-app.patch("/todo/:todoId", getList);
 app.listen(PORT, () => {
     console.log(`Server started on port ${PORT}`);
 });
