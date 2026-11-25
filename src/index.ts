@@ -15,35 +15,35 @@ function home(req : Request, res : Response){
 app.get("/", home);
 
 function Createtodo(req : Request, res : Response){
-    return res.send(
+    return res.json(
         "Todo created succesfully"
     );
 }
 app.post("/todo", Createtodo);
 
 function gettodobyId(req : Request, res : Response){
-    return res.send(
+    return res.json(
         "Todo found with id "
     );
 }
 app.get("/todo/:todoId", gettodobyId);
 
 function getAlltodos(req : Request, res : Response){
-    return res.send(
+    return res.json(
         "All todos are listed"
     );
 }
 app.get("/todo/all", getAlltodos);
 
 function updatetodo(req : Request, res : Response){
-    return res.send(
+    return res.json(
         "Todo updated successfully"
     );
 }
 app.patch("/todo/:todoId", updatetodo);
 
 function deletetodo(req : Request, res : Response){
-    return res.send(
+    return res.json(
         "Todo deleted succesfully"
     );
 }
