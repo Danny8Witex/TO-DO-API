@@ -1,20 +1,20 @@
 import {Request, Response} from "express";
 
 
-export function Createtodo(req : Request, res : Response){
+export function createTodo(req : Request, res : Response){
     return res.status(201).json({
-        "Todo created succesfully"
+        "message" : "Todo created succesfully"
     );
 }
 
 
-export function gettodobyId(req : Request, res : Response){
+export function getTodoById(req : Request, res : Response){
     return res.json(
-        "Todo found with id "
+        "message : "Todo found with id "
     );
 }
 
-export function getAlltodos(req : Request, res : Response){
+export function getAllTodos(req : Request, res : Response){
     return res.json(
         "All todos are listed"
     );
