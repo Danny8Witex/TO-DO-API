@@ -2,6 +2,8 @@ import express from "express";
 import {Request, Response} from "express";
 import morgan from "morgan";
 import authRouter from "./routes/auth.js";
+import todoRouter from "./routes/todo.js";
+import userRouter from "./routes/user.js";
 import { createTodo, getTodoById, getAllTodos } from "./controllers/todo.js";
 import { createUser, getUserById, getAllUsers } from "./controllers/user.js";
 
