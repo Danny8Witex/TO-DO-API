@@ -4,7 +4,9 @@ import morgan from "morgan";
 import authRouter from "./routes/auth.js";
 import todoRouter from "./routes/todo.js";
 import userRouter from "./routes/user.js";
-
+import "dotenv/config";
+// import dotenv from "dotenv";
+// dotenv.config()
 
 
 const app = express();
@@ -27,5 +29,6 @@ app.get("/", home);
 
 
 app.listen(PORT, () => {
+    console.log(process.env.APP_ENV)
     console.log(`Server started on port ${PORT}`);
 });

@@ -1,1 +1,1 @@
-A Todo app to trak personal event and tasks like wedding 
+A Todo app to track personal event and tasks like wedding 
