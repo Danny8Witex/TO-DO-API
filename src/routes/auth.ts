@@ -1,5 +1,5 @@
 import {Router} from "express";
-import { signup, login, logout, deleteAccount } from "..controllers/auth.js";
+import { signup, login, logout, deleteAccount } from "../controllers/auth.js";
 
 const authRouter = Router();
 

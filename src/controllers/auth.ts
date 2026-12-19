@@ -2,7 +2,7 @@ import {Request, Response} from "express";
 
 export function signup (req: Request, res: Response){
     return res.status(200).json({
-        message: "user signed up succesfully"
+        message: "user signed up succesfully",
         data: {
             id:"user-001",
             email: "user@gmailcom",
@@ -28,7 +28,7 @@ export function logout(req : Request, res : Response){
         message: "user logged out from session, activites recorded",
         data: {
             id: "user-oo1",
-            email: "user@gmail.com"
+            email: "user@gmail.com",
             age: 29,
         }
     });
@@ -36,7 +36,7 @@ export function logout(req : Request, res : Response){
 
 export function deleteAccount(req:Request, res:Response){
     return res.status(200).json({
-        message: "Account succesfuly deleted"
+        message: "Account succesfuly deleted",
         data: null
     });
 }
